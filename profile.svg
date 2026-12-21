@@ -55,8 +55,8 @@
         <circle cx="54" cy="232" r="5" fill="#f6ac83"/><text x="68" y="238">Rust</text>
         <circle cx="142" cy="232" r="5" fill="#55d7ec"/><text x="156" y="238">Go</text>
         <circle cx="208" cy="232" r="5" fill="#f6d677"/><text x="222" y="238">Python</text>
-        <circle cx="319" cy="232" r="5" fill="#63dfaa"/><text x="333" y="238">Vue</text>
-        <circle cx="399" cy="232" r="5" fill="#88baff"/><text x="413" y="238">PowerShell</text>
+        <circle cx="319" cy="232" r="5" fill="#63dfaa"/><text x="333" y="238">Java</text>
+        <circle cx="408" cy="232" r="5" fill="#88baff"/><text x="422" y="238">React</text>
       </g>
     </g>
   </g>

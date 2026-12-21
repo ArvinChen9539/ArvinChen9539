@@ -1,4 +1,4 @@
-![ArvinChen9539 · AI Applications & Developer Tools · Rust / Go / Python / Vue / PowerShell](./profile.svg)
+![ArvinChen9539 · AI Applications & Developer Tools · Rust / Go / Python / Java / React](./profile.svg)
 
 对技术保持好奇，喜欢探索不同领域的技术及其在现实世界中的应用。关注系统设计、工程质量与用户体验，追求简洁而可靠的解决方案。乐于参与开源，享受发现问题和解决问题的过程。
 
