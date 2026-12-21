@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 274" width="1080" height="274" role="img" aria-label="ArvinChen9539 · AI applications and developer tools">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.45">
+      <stop stop-color="#081422"/><stop offset=".62" stop-color="#0e2133"/><stop offset="1" stop-color="#102f3b"/>
+    </linearGradient>
+    <linearGradient id="plate" x2=".9" y2=".9">
+      <stop stop-color="#23697a"/><stop offset="1" stop-color="#123249"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#bcffed"/><stop offset=".45" stop-color="#60e6cc"/><stop offset="1" stop-color="#24b5b5"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#3ff5c9" stop-opacity=".28"/><stop offset="1" stop-color="#3ff5c9" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0L64 32M0 32L64 0" stroke="#69bec6" stroke-width=".75" opacity=".22"/>
+      <circle cx="32" cy="16" r="1.4" fill="#93dfdb" opacity=".45"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="black"/><stop offset=".65" stop-color="white"/></linearGradient>
+    <mask id="mesh"><rect x="500" width="580" height="274" fill="url(#fade)"/></mask>
+    <g id="layer" stroke-linejoin="round">
+      <path d="M-123 0v12L0 73l123-61V0" fill="#11283c" stroke="#50b2b4"/>
+      <path d="M0 61v12l123-61V0Z" fill="#195064"/>
+      <path d="M0-61L123 0L0 61L-123 0Z" fill="url(#plate)" stroke="#79dfde" stroke-width="1.5"/>
+      <path d="M-99 0L0-49L99 0L0 49Z" fill="none" stroke="#8fd6db" stroke-dasharray="3 5"/>
+      <path d="M-101 16l6 3m3 1.5 6 3m3 1.5 6 3" stroke="#75ffdd" stroke-width="3"/>
+    </g>
+    <g id="port"><circle r="8" fill="#103545" stroke="#78eed7"/><circle r="3.5" fill="#8dffe4"/></g>
+    <clipPath id="frame"><rect width="1080" height="274" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="274" fill="url(#bg)"/>
+    <rect x="500" width="580" height="274" fill="url(#grid)" mask="url(#mesh)"/>
+    <ellipse cx="852" cy="156" rx="198" ry="134" fill="url(#light)"/>
+    <g fill="none" stroke="#67d7ce" stroke-width="2" stroke-linejoin="round">
+      <path d="M608 112l56 28 55-27 75 37M652 232l107-54M912 107l88-44 40 20 46-23M905 160l80 40 59-30"/>
+      <path d="M624 88l40 20 31-15M940 211l47 23 120-60" opacity=".55"/>
+    </g>
+    <use xlink:href="#port" x="608" y="112"/><use xlink:href="#port" x="652" y="232"/><use xlink:href="#port" x="1000" y="63"/><use xlink:href="#port" x="1044" y="170"/>
+    <use xlink:href="#layer" x="850" y="177"/>
+    <use xlink:href="#layer" x="850" y="136"/>
+    <g transform="translate(850 91)" stroke-linejoin="round">
+      <path d="M-123 0v12L0 73l123-61V0" fill="#257e85" stroke="#50c6bb"/>
+      <path d="M0 61v12l123-61V0Z" fill="#36bcae"/>
+      <path d="M0-61L123 0L0 61L-123 0Z" fill="url(#glass)" stroke="#cbfff3" stroke-width="2"/>
+      <g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#0d3745" stroke-width="7" stroke-linecap="round">
+        <path d="M-19-25V24M-19-4Q-19 3 1 3T21-13V-25"/>
+        <g fill="#85f2d8" stroke-width="6"><circle cx="-19" cy="-27" r="8"/><circle cx="-19" cy="27" r="8"/><circle cx="21" cy="-27" r="8"/></g>
+      </g>
+    </g>
+    <g font-family="'Segoe UI',Arial,sans-serif">
+      <path d="M48 52l9 8-9 8M64 69h14" stroke="#55e5c5" stroke-width="4" fill="none"/>
+      <text x="92" y="67" fill="#90edd8" font-size="19" font-weight="600" letter-spacing="3">OPEN SOURCE</text>
+      <text x="43" y="148" font-size="73" font-weight="700" letter-spacing="-2.2" fill="#f3f9ff">ArvinChen9539</text>
+      <text x="48" y="193" fill="#c1d4e2" font-size="27">AI Applications &amp; Developer Tools</text>
+      <g font-family="Consolas,monospace" font-size="19" fill="#dfebf2">
+        <circle cx="54" cy="232" r="5" fill="#f6ac83"/><text x="68" y="238">Rust</text>
+        <circle cx="142" cy="232" r="5" fill="#55d7ec"/><text x="156" y="238">Go</text>
+        <circle cx="208" cy="232" r="5" fill="#f6d677"/><text x="222" y="238">Python</text>
+        <circle cx="319" cy="232" r="5" fill="#63dfaa"/><text x="333" y="238">Vue</text>
+        <circle cx="399" cy="232" r="5" fill="#88baff"/><text x="413" y="238">PowerShell</text>
+      </g>
+    </g>
+  </g>
+</svg>
