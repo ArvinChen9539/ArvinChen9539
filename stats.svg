@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 176" width="820" height="176" role="img">
+  <title>外部公开仓库合并的 PR 与个人公开仓库语言分布</title>
+  <style>
+    text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937 }
+    .head { font-size: 17px; font-weight: 600 } .number { font-size: 35px; font-weight: 600 }
+    .muted { fill: #576574 } .line { stroke: #d1d9e0 }
+    @media (prefers-color-scheme: dark) { text { fill: #e6edf3 } .muted { fill: #a6b4c3 } .line { stroke: #394350 } }
+  </style>
+  <rect class="line" x="1" y="1" width="818" height="174" rx="12" fill="none"/>
+  <path class="line" d="M286 27V149"/>
+  <text class="head" x="28" y="40">开源贡献</text>
+  <text class="number" x="28" y="99">19</text>
+  <text class="number" x="161" y="99">5</text>
+  <text class="muted" x="28" y="134">已合并 PR</text>
+  <text class="muted" x="161" y="134">外部仓库</text>
+  <text class="head" x="317" y="40">个人仓库语言分布</text>
+  <g transform="translate(317 64)">
+    <clipPath id="bar"><rect width="472" height="11" rx="5.5"/></clipPath>
+    <g clip-path="url(#bar)"><rect x="0.00" width="405.72" height="11" fill="#f1e05a"/><rect x="405.72" width="53.05" height="11" fill="#3178c6"/><rect x="458.78" width="4.73" height="11" fill="#3572A5"/><rect x="463.50" width="4.20" height="11" fill="#41b883"/><rect x="467.70" width="2.61" height="11" fill="#012456"/><rect x="470.31" width="1.69" height="11" fill="#8b9caf"/></g>
+  </g>
+  <circle cx="322" cy="108" r="5" fill="#f1e05a"/><text x="333" y="113">JavaScript <tspan class="muted">86.0%</tspan></text><circle cx="485" cy="108" r="5" fill="#3178c6"/><text x="496" y="113">TypeScript <tspan class="muted">11.2%</tspan></text><circle cx="648" cy="108" r="5" fill="#3572A5"/><text x="659" y="113">Python <tspan class="muted">1.0%</tspan></text><circle cx="322" cy="140" r="5" fill="#41b883"/><text x="333" y="145">Vue <tspan class="muted">0.9%</tspan></text><circle cx="485" cy="140" r="5" fill="#012456"/><text x="496" y="145">PowerShell <tspan class="muted">0.6%</tspan></text><circle cx="648" cy="140" r="5" fill="#8b9caf"/><text x="659" y="145">其他 <tspan class="muted">0.4%</tspan></text>
+</svg>

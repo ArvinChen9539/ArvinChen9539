@@ -27,3 +27,5 @@
 ## 个人项目
 
 [Windows Dev Process Cleanup](https://github.com/ArvinChen9539/windows-dev-process-cleanup) — 用 PowerShell 排查残留的开发进程树和堆积的 UWP 后台任务，支持先检查、再清理。
+
+[![外部公开仓库已合并 PR、仓库数与个人公开仓库语言分布](./stats.svg)](https://github.com/search?q=author%3AArvinChen9539+is%3Apr+is%3Amerged+is%3Apublic+-user%3AArvinChen9539&type=pullrequests)
