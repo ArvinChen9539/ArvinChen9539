@@ -175,7 +175,6 @@ def card(sizes, projects):
   <text class="muted" x="28" y="134">已合并 PR</text>
   <text class="muted" x="161" y="134">外部仓库</text>
   <text class="head" x="317" y="40">贡献语言分布</text>
-  <text class="muted" x="789" y="40" text-anchor="end">公开 PR 与个人提交 · 按代码增删行数</text>
   <g transform="translate(317 64)">
     <clipPath id="bar"><rect width="472" height="11" rx="5.5"/></clipPath>
     <g clip-path="url(#bar)">{''.join(bars)}</g>

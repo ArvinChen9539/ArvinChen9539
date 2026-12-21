@@ -15,7 +15,6 @@
   <text class="muted" x="28" y="134">已合并 PR</text>
   <text class="muted" x="161" y="134">外部仓库</text>
   <text class="head" x="317" y="40">贡献语言分布</text>
-  <text class="muted" x="789" y="40" text-anchor="end">公开 PR 与个人提交 · 按代码增删行数</text>
   <g transform="translate(317 64)">
     <clipPath id="bar"><rect width="472" height="11" rx="5.5"/></clipPath>
     <g clip-path="url(#bar)"><rect x="0.00" width="267.77" height="11" fill="#dea584"/><rect x="267.77" width="68.71" height="11" fill="#3572a5"/><rect x="336.49" width="58.14" height="11" fill="#f1e05a"/><rect x="394.62" width="41.36" height="11" fill="#41b883"/><rect x="435.98" width="14.03" height="11" fill="#5391fe"/><rect x="450.00" width="22.00" height="11" fill="#8b9caf"/></g>
