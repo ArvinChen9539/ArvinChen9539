@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 176" width="820" height="176" role="img">
-  <title>外部公开仓库合并的 PR 与个人公开仓库语言分布</title>
+  <title>已合并的外部公开 PR 与贡献语言分布</title>
+  <desc>按全部公开 PR 和个人公开非 Fork 仓库默认分支的本人提交统计源码增删行数，排除主页仓库和常见构建产物。</desc>
   <style>
     text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937 }
     .head { font-size: 17px; font-weight: 600 } .number { font-size: 35px; font-weight: 600 }
@@ -13,10 +14,11 @@
   <text class="number" x="161" y="99">5</text>
   <text class="muted" x="28" y="134">已合并 PR</text>
   <text class="muted" x="161" y="134">外部仓库</text>
-  <text class="head" x="317" y="40">个人仓库语言分布</text>
+  <text class="head" x="317" y="40">贡献语言分布</text>
+  <text class="muted" x="789" y="40" text-anchor="end">公开 PR 与个人提交 · 按代码增删行数</text>
   <g transform="translate(317 64)">
     <clipPath id="bar"><rect width="472" height="11" rx="5.5"/></clipPath>
-    <g clip-path="url(#bar)"><rect x="0.00" width="405.72" height="11" fill="#f1e05a"/><rect x="405.72" width="53.05" height="11" fill="#3178c6"/><rect x="458.78" width="4.73" height="11" fill="#3572A5"/><rect x="463.50" width="4.20" height="11" fill="#41b883"/><rect x="467.70" width="2.61" height="11" fill="#012456"/><rect x="470.31" width="1.69" height="11" fill="#8b9caf"/></g>
+    <g clip-path="url(#bar)"><rect x="0.00" width="267.77" height="11" fill="#dea584"/><rect x="267.77" width="68.71" height="11" fill="#3572a5"/><rect x="336.49" width="58.14" height="11" fill="#f1e05a"/><rect x="394.62" width="41.36" height="11" fill="#41b883"/><rect x="435.98" width="14.03" height="11" fill="#5391fe"/><rect x="450.00" width="22.00" height="11" fill="#8b9caf"/></g>
   </g>
-  <circle cx="322" cy="108" r="5" fill="#f1e05a"/><text x="333" y="113">JavaScript <tspan class="muted">86.0%</tspan></text><circle cx="485" cy="108" r="5" fill="#3178c6"/><text x="496" y="113">TypeScript <tspan class="muted">11.2%</tspan></text><circle cx="648" cy="108" r="5" fill="#3572A5"/><text x="659" y="113">Python <tspan class="muted">1.0%</tspan></text><circle cx="322" cy="140" r="5" fill="#41b883"/><text x="333" y="145">Vue <tspan class="muted">0.9%</tspan></text><circle cx="485" cy="140" r="5" fill="#012456"/><text x="496" y="145">PowerShell <tspan class="muted">0.6%</tspan></text><circle cx="648" cy="140" r="5" fill="#8b9caf"/><text x="659" y="145">其他 <tspan class="muted">0.4%</tspan></text>
+  <circle cx="322" cy="108" r="5" fill="#dea584"/><text x="333" y="113">Rust <tspan class="muted">56.7%</tspan></text><circle cx="485" cy="108" r="5" fill="#3572a5"/><text x="496" y="113">Python <tspan class="muted">14.6%</tspan></text><circle cx="648" cy="108" r="5" fill="#f1e05a"/><text x="659" y="113">JavaScript <tspan class="muted">12.3%</tspan></text><circle cx="322" cy="140" r="5" fill="#41b883"/><text x="333" y="145">Vue <tspan class="muted">8.8%</tspan></text><circle cx="485" cy="140" r="5" fill="#5391fe"/><text x="496" y="145">PowerShell <tspan class="muted">3.0%</tspan></text><circle cx="648" cy="140" r="5" fill="#8b9caf"/><text x="659" y="145">其他 <tspan class="muted">4.7%</tspan></text>
 </svg>

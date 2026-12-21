@@ -16,7 +16,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main' && github.event.repository.name == github.repository_owner
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -34,6 +34,6 @@ jobs:
             exit 0
           fi
           gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/stats.svg" \
-            -f branch=main -f message='docs(profile): 更新开源贡献和仓库语言统计' \
+            -f branch=main -f message='docs(profile): 更新开源贡献和贡献语言分布' \
             -f sha="$(git rev-parse HEAD:stats.svg)" -f content="$(base64 -w0 "$output")" \
             --jq '.commit.html_url' >> "$GITHUB_STEP_SUMMARY"
