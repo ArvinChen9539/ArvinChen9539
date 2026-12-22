@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -24,7 +25,8 @@ query($login: String!, $endCursor: String) {
     pullRequests(first: 100, after: $endCursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        id number state changedFiles mergeCommit { oid }
+        id number state changedFiles mergeCommit { oid } headRefOid headRefName
+        headRepository { nameWithOwner }
         repository { nameWithOwner visibility owner { login } }
       }
     }
@@ -32,6 +34,36 @@ query($login: String!, $endCursor: String) {
 }
 """
 
+
+ISSUE_REPOS = ('yetone/magpie',)
+
+ISSUE_COMMENTS = """
+query($login: String!, $endCursor: String) {
+  user(login: $login) {
+    issueComments(first: 60, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { createdAt body issue { number repository { nameWithOwner } } }
+    }
+  }
+}
+"""
+
+FORK_BRANCHES = """
+query($login: String!, $repo: String!, $endCursor: String) {
+  repository(owner: $login, name: $repo) {
+    visibility parent { nameWithOwner }
+    refs(first: 50, refPrefix: "refs/heads/", after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name target { ... on Commit {
+          oid author { user { login } }
+          parents(first: 2) { totalCount nodes { oid author { user { login } } } }
+        } }
+      }
+    }
+  }
+}
+"""
 
 LANGUAGES = {
     'TypeScript': ('#3178c6', 'ts tsx mts cts'),
@@ -61,14 +93,22 @@ def api(*args, payload=None):
     raise RuntimeError('Incomplete GitHub response; keeping the previous card')
 
 
-def nodes(login, query, connection):
+def nodes(login, query, connection, upstream=None):
     cursor = None
     while True:
         payload = {"query": query, "variables": {"login": login, "endCursor": cursor}}
+        if upstream:
+            payload['variables']['repo'] = upstream.split('/')[1]
         data = api('graphql', '--input', '-', payload=json.dumps(payload).encode())
         if data.get("errors"):
             raise RuntimeError("Incomplete GitHub response")
-        page = data["data"]["user"][connection]
+        if upstream:
+            fork = data['data']['repository']
+            if fork['visibility'] != 'PUBLIC' or (fork['parent'] or {}).get('nameWithOwner') != upstream:
+                raise RuntimeError(f'Unexpected fork for {upstream}')
+            page = fork[connection]
+        else:
+            page = data['data']['user'][connection]
         yield from page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
             break
@@ -95,11 +135,101 @@ def count_lines(sizes, files):
             sizes[language] += lines
 
 
+def commit_login(node):
+    return ((node['author'] or {}).get('user') or {}).get('login')
+
+
+def patch_range(fork, login, head):
+    parents = head['parents']
+    if parents['totalCount'] != len(parents['nodes']):
+        raise RuntimeError('Unsupported merge')
+    owned = {head['oid']}
+    chain = [(node['oid'], commit_login(node)) for node in parents['nodes']]
+    while len(chain) == 1 and chain[0][1] == login:
+        sha = chain[0][0]
+        owned.add(sha)
+        details = api(f'repos/{fork}/commits/{sha}')
+        chain = []
+        for parent in details['parents']:
+            author = api(f"repos/{fork}/commits/{parent['sha']}")['author'] or {}
+            chain.append((parent['sha'], author.get('login')))
+    owned.update(sha for sha, author in chain if author == login)
+    bases = [sha for sha, author in chain if author != login]
+    if len(bases) != 1:
+        raise RuntimeError(f"Ambiguous patch base: {head['oid']}")
+    return bases[0], owned
+
+
+def submitted_patches(login, upstream, comments):
+    repo = upstream.split('/')[1]
+    fork = f'{login}/{repo}'
+    link = re.compile(r'https://github\.com/(?:' + re.escape(fork)
+                      + r'/(?:tree/([^\s)]+)|commit/([a-f0-9]{7,40})\b)|'
+                      + re.escape(upstream) + r'/compare/[^\s)]+?\.\.\.'
+                      + re.escape(login) + ':(?:' + re.escape(repo) + r':)?([^\s)]+))', re.I)
+    submissions = []
+    for number, entries in comments.items():
+        for date, body in entries:
+            for tree, sha, compare in link.findall(body):
+                submissions.append((number, date, (tree or compare).rstrip('.,'), sha.lower()))
+    selected = {}
+    for ref in nodes(login, FORK_BRANCHES, 'refs', upstream):
+        branch = ref['name']
+        head = ref['target']
+        if commit_login(head) != login or not head['parents']['totalCount']:
+            continue
+        base, owned = patch_range(fork, login, head)
+        match = re.match(r'^(?:fix|feat)/(?:issue-)?(\d+)-', branch)
+        for number, date, tree, sha in submissions:
+            if match and int(match[1]) != number:
+                continue
+            if tree != branch and not (sha and any(oid.startswith(sha) for oid in owned)):
+                continue
+            if number not in selected or date > selected[number][0]:
+                selected[number] = (date, branch, base, head['oid'], owned)
+    for number, (date, branch, base, sha, owned) in selected.items():
+        if any(when >= date and re.search(r'\b(?:withdraw|withdrawing|withdrew) my patch\b|撤回我的补丁', body, re.I)
+               for when, body in comments[number]):
+            continue
+        yield number, branch, base, sha, owned
+
+
+def issue_sizes(login, commits, pr_branches):
+    reviews = {repo: {} for repo in ISSUE_REPOS}
+    for comment in nodes(login, ISSUE_COMMENTS, 'issueComments'):
+        issue = comment['issue']
+        if not issue or not issue['repository'] or issue['repository']['nameWithOwner'] not in reviews:
+            continue
+        comments = reviews[issue['repository']['nameWithOwner']]
+        comments.setdefault(issue['number'], []).append((comment['createdAt'], comment['body']))
+    sizes = Counter()
+    for upstream, comments in reviews.items():
+        fork = f"{login}/{upstream.split('/')[1]}"
+        count = 0
+        for number, branch, base, sha, owned in submitted_patches(login, upstream, comments):
+            if (fork, branch) in pr_branches or commits.intersection(owned):
+                continue
+            diff = api(f'repos/{fork}/compare/{base}...{sha}')
+            if (diff['merge_base_commit']['sha'] != base or len(diff['files']) >= 300
+                    or len(diff['commits']) != diff['total_commits'] or not diff['commits']):
+                raise RuntimeError(f'Incomplete diff for {upstream}#{number}')
+            if any((commit['author'] or {}).get('login') != login for commit in diff['commits']):
+                raise RuntimeError(f'Mixed authors in {upstream}#{number}')
+            commits.update(commit['sha'] for commit in diff['commits'])
+            count_lines(sizes, diff['files'])
+            count += 1
+        if not count:
+            raise RuntimeError(f'No verified issue patches for {upstream}')
+        print(f'{upstream}: {count} issue patches', file=sys.stderr)
+    return sizes
+
+
 def collect(login):
     sizes = Counter()
     projects = Counter()
     seen = set()
     commits = set()
+    pr_branches = set()
     for pull in nodes(login, PULL_REQUESTS, "pullRequests"):
         repo = pull["repository"]
         if not repo or repo['visibility'] != 'PUBLIC' or pull['id'] in seen:
@@ -111,6 +241,10 @@ def collect(login):
         if len(files) != pull['changedFiles']:
             raise RuntimeError(f'Incomplete PR files: {path}')
         count_lines(sizes, files)
+        if name in ISSUE_REPOS:
+            commits.add(pull['headRefOid'])
+            if pull['headRepository']:
+                pr_branches.add((pull['headRepository']['nameWithOwner'], pull['headRefName']))
         if repo['owner']['login'].casefold() == login.casefold():
             for page in pages(path + '/commits'):
                 commits.update(item['sha'] for item in page)
@@ -135,6 +269,8 @@ def collect(login):
                 if sum(item['changes'] for item in files) != details[0]['stats']['total']:
                     raise RuntimeError(f'Incomplete commit files: {sha}')
                 count_lines(sizes, files)
+    if ISSUE_REPOS:
+        sizes.update(issue_sizes(login, commits, pr_branches))
     if not sizes.total() or not projects:
         raise RuntimeError("No public data; keeping the previous card")
     return sizes, projects
@@ -160,7 +296,7 @@ def card(sizes, projects):
         labels.append(f'<text x="{left + 11}" y="{baseline}">{label} <tspan class="muted">{share:.1%}</tspan></text>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 176" width="820" height="176" role="img">
   <title>已合并的外部公开 PR 与贡献语言分布</title>
-  <desc>按全部公开 PR 和个人公开非 Fork 仓库默认分支的本人提交统计源码增删行数，排除主页仓库和常见构建产物。</desc>
+  <desc>按公开 PR、通过 Issue 送审的公开补丁和个人公开非 Fork 仓库默认分支的本人提交统计源码增删行数。送审补丁不计入已合并 PR。</desc>
   <style>
     text {{ font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #1f2937 }}
     .head {{ font-size: 17px; font-weight: 600 }} .number {{ font-size: 35px; font-weight: 600 }}
